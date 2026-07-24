@@ -1,0 +1,12 @@
+{
+  "appId": "com.matthew.replay",
+  "appName": "Replay",
+  "webDir": "dist",
+  "server": {
+    "allowNavigation": [
+      "*.youtube.com",
+      "*.youtube-nocookie.com",
+      "*.googlevideo.com"
+    ]
+  }
+}
