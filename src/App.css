@@ -470,7 +470,7 @@ button {
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 10px 12px;
+  padding: 10px 10px;
 }
 
 .blind-card {
@@ -780,7 +780,7 @@ button {
   padding: 4px;
   border-radius: 25px;
   gap: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 50px;
   backdrop-filter: blur(10px);
 }
 
@@ -833,125 +833,4 @@ button {
 .custom-audio-player {
   width: 100%;
   height: 36px;
-}
-
-/* ==========================================================================
-   MODE TOGGLE BUTTON SWITCHER
-   ========================================================================== */
-
-.mode-toggle-container {
-  display: flex;
-  background: rgba(15, 23, 42, 0.6);
-  padding: 4px;
-  border-radius: 30px;
-  gap: 6px;
-  margin-bottom: 20px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.btn-mode {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border: none;
-  border-radius: 22px;
-  background: transparent;
-  color: var(--text-sub, #94a3b8);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-mode:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.btn-mode.active {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
-}
-
-/* Music Details Styling */
-.artist-name {
-  color: #38bdf8;
-  font-size: 0.98rem;
-  margin-top: 4px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-/* ==========================================================================
-   AUDIO PLAYER OVERLAY & CONTROLS
-   ========================================================================== */
-
-.audio-preview-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.audio-controls-overlay {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  background: rgba(15, 23, 42, 0.85);
-  padding: 10px 12px;
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-}
-
-.custom-audio-player {
-  width: 100%;
-  height: 38px;
-  border-radius: 8px;
-  outline: none;
-}
-
-/* Custom Webkit scrollbars/controls for native audio element */
-.custom-audio-player::-webkit-media-controls-panel {
-  background-color: transparent;
-}
-
-/* ==========================================================================
-   PREVIEW BUTTON ADJUSTMENTS
-   ========================================================================== */
-
-.card-mid-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.btn-stop-preview {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 10px;
-  color: #fca5a5;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-stop-preview:hover {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(239, 68, 68, 0.4);
 }

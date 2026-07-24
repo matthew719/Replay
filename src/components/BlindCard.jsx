@@ -203,185 +203,185 @@ export default function BlindCard({
         </button>
       </div>
 
-      {/* Container for Relative Swipe Indicator Overlays */}
-      <div className="card-outer-wrapper">
+      {/* Swipe Badges Overlay */}
+      <div className="swipe-indicator-container">
         <div className={`swipe-badge save-badge ${swipeAction === 'save' ? 'visible' : ''}`}>
-          <Bookmark size={20} /> KEEP
+          <Bookmark size={24} /> KEEP
         </div>
         <div className={`swipe-badge skip-badge ${swipeAction === 'skip' ? 'visible' : ''}`}>
-          <X size={20} /> PASS
+          <X size={24} /> PASS
+        </div>
+      </div>
+
+      {/* Main Swipeable Card */}
+      <div
+        className={`blind-card ${isDragging ? 'dragging' : ''}`}
+        style={{
+          transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0) rotate(${rotation}deg)`,
+          opacity: opacity,
+          touchAction: 'none',
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
+        <div className="card-badge">
+          {isMusic ? <Music size={14} /> : <Sparkles size={14} />}
+          <span>{isMusic ? 'Mystery Track Preview' : 'Mystery Trailer'}</span>
         </div>
 
-        {/* Main Swipeable Card */}
-        <div
-          className={`blind-card ${isDragging ? 'dragging' : ''}`}
-          style={{
-            transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0) rotate(${rotation}deg)`,
-            opacity: opacity,
-            touchAction: 'none',
-          }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-        >
-          <div className="card-badge">
-            {isMusic ? <Music size={14} /> : <Sparkles size={14} />}
-            <span>{isMusic ? 'Mystery Track Preview' : 'Mystery Trailer'}</span>
-          </div>
-
-          {/* Media Frame */}
-          <div className={`poster-frame ${!revealed && !playingMedia ? 'blurred' : ''}`}>
-            {playingMedia ? (
-              isMusic && previewAudio ? (
-                <div className="audio-preview-container">
-                  <img src={posterUrl} alt="Album Cover" className="teaser-image" draggable="false" />
-                  <div className="audio-overlay-controls">
-                    <audio ref={audioRef} src={previewAudio} autoPlay loop />
+        {/* Media Frame */}
+        <div className={`poster-frame ${!revealed && !playingMedia ? 'blurred' : ''}`}>
+          {playingMedia ? (
+            isMusic && previewAudio ? (
+              <div className="audio-preview-container">
+                <img src={posterUrl} alt="Album Cover" className="teaser-image" draggable="false" />
+                <div className="audio-overlay-controls">
+                  <audio ref={audioRef} src={previewAudio} autoPlay loop />
+                  <button
+                    type="button"
+                    className="btn-audio-toggle"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => {
+                      if (audioRef.current?.paused) {
+                        audioRef.current.play();
+                      } else {
+                        audioRef.current?.pause();
+                      }
+                    }}
+                  >
+                    <Pause size={32} />
+                  </button>
+                  <span className="playing-label">Playing Audio Sample...</span>
+                </div>
+              </div>
+            ) : videoKey ? (
+              <iframe
+                className="trailer-video"
+                src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&playsinline=1&enablejsapi=1&rel=0`}
+                title="Movie Teaser Preview"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            ) : (
+              <img src={posterUrl} alt="Teaser" className="teaser-image" draggable="false" />
+            )
+          ) : (
+            <>
+              <img src={posterUrl} alt="Teaser" className="teaser-image" draggable="false" />
+              {!revealed && (
+                <div className="blur-overlay">
+                  {previewAudio || videoKey ? (
                     <button
                       type="button"
-                      className="btn-audio-toggle"
+                      className="btn-play-preview"
                       onPointerDown={(e) => e.stopPropagation()}
-                      onClick={() => {
-                        if (audioRef.current?.paused) {
-                          audioRef.current.play();
-                        } else {
-                          audioRef.current?.pause();
-                        }
-                      }}
+                      onClick={() => setPlayingMedia(true)}
                     >
-                      <Pause size={28} />
+                      <Play size={28} fill="#ffffff" />
+                      <span>{isMusic ? 'Listen to mystery track' : 'Watch Mystery Trailer'}</span>
                     </button>
-                    <span className="playing-label">Playing Audio Sample...</span>
-                  </div>
+                  ) : (
+                    <p>Title Hidden</p>
+                  )}
                 </div>
-              ) : videoKey ? (
-                <iframe
-                  className="trailer-video"
-                  src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&playsinline=1&enablejsapi=1&rel=0`}
-                  title="Movie Teaser Preview"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              ) : (
-                <img src={posterUrl} alt="Teaser" className="teaser-image" draggable="false" />
-              )
-            ) : (
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Details & Controls */}
+        <div className="card-content">
+          <div className="title-reveal-box">
+            {revealed ? (
               <>
-                <img src={posterUrl} alt="Teaser" className="teaser-image" draggable="false" />
-                {!revealed && (
-                  <div className="blur-overlay">
-                    {previewAudio || videoKey ? (
-                      <button
-                        type="button"
-                        className="btn-play-preview"
-                        onPointerDown={(e) => e.stopPropagation()}
-                        onClick={() => setPlayingMedia(true)}
-                      >
-                        <Play size={24} fill="#ffffff" />
-                        <span>{isMusic ? 'Listen to mystery track' : 'Watch Mystery Trailer'}</span>
-                      </button>
-                    ) : (
-                      <p className="hidden-label">Title Hidden</p>
-                    )}
+                <h2 className="movie-title">{title}</h2>
+                {isMusic && activeItem.artistName && (
+                  <p className="artist-name">By {activeItem.artistName}</p>
+                )}
+                {!isMusic && rating && (
+                  <div className="rating-tag">
+                    <Star size={14} fill="#f59e0b" color="#f59e0b" />
+                    <span>{rating} / 10</span>
                   </div>
                 )}
               </>
+            ) : (
+              <h2 className="movie-title redacted">
+                ███████████████
+              </h2>
             )}
           </div>
 
-          {/* Details & Controls */}
-          <div className="card-content">
-            <div className="title-reveal-box">
+          <p className="movie-overview">
+            {isMusic
+              ? revealed
+                ? `Genre: ${activeItem.primaryGenreName || 'Music'} • Album: ${activeItem.collectionName || 'Single'}`
+                : `Genre: ${activeItem.primaryGenreName || 'Music'} • Release Year: ${activeItem.releaseDate ? activeItem.releaseDate.substring(0, 4) : 'N/A'}`
+              : subTitle}
+          </p>
+
+          <div className="card-mid-actions">
+            <button
+              type="button"
+              className={`btn-reveal ${revealed ? 'active' : ''}`}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => setRevealed(!revealed)}
+            >
               {revealed ? (
                 <>
-                  <h2 className="movie-title">{title}</h2>
-                  {isMusic && activeItem.artistName && (
-                    <p className="artist-name">By {activeItem.artistName}</p>
-                  )}
-                  {!isMusic && rating && (
-                    <div className="rating-tag">
-                      <Star size={13} fill="#f59e0b" color="#f59e0b" />
-                      <span>{rating} / 10</span>
-                    </div>
-                  )}
+                  <EyeOff size={16} /> Hide Identity
                 </>
-              ) : (
-                <h2 className="movie-title redacted">
-                  ███████████████
-                </h2>
-              )}
-            </div>
-
-            <p className="movie-overview">
-              {isMusic
-                ? revealed
-                  ? `Genre: ${activeItem.primaryGenreName || 'Music'} • Album: ${activeItem.collectionName || 'Single'}`
-                  : `Genre: ${activeItem.primaryGenreName || 'Music'} • Release Year: ${activeItem.releaseDate ? activeItem.releaseDate.substring(0, 4) : 'N/A'}`
-                : subTitle}
-            </p>
-
-            <div className="card-mid-actions">
-              <button
-                type="button"
-                className={`btn-reveal ${revealed ? 'active' : ''}`}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={() => setRevealed(!revealed)}
-              >
-                {revealed ? (
-                  <>
-                    <EyeOff size={15} /> Hide Identity
-                  </>
-                ) : (
-                  <>
-                    <Eye size={15} /> Reveal Title
-                  </>
-                )}
-              </button>
-
-              {playingMedia && (
-                <button
-                  type="button"
-                  className="btn-stop-preview"
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={() => {
-                    if (audioRef.current) audioRef.current.pause();
-                    setPlayingMedia(false);
-                  }}
-                >
-                  <Pause size={15} /> Stop Preview
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Action Controls */}
-          <div className="card-actions">
-            <button
-              type="button"
-              className="btn-action btn-skip"
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={handleSkipAndNext}
-            >
-              <X size={20} /> Pass
-            </button>
-
-            <button
-              type="button"
-              className="btn-action btn-save"
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={handleSaveAndNext}
-              disabled={saving}
-            >
-              {saving ? (
-                <span className="spinner-inline"></span>
               ) : (
                 <>
-                  <Bookmark size={20} /> Bookmark
+                  <Eye size={16} /> Reveal Title
                 </>
               )}
             </button>
+
+            {playingMedia && (
+              <button
+                type="button"
+                className="btn-stop-preview"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => {
+                  if (audioRef.current) audioRef.current.pause();
+                  setPlayingMedia(false);
+                }}
+              >
+                <Pause size={16} /> Stop Preview
+              </button>
+            )}
           </div>
+        </div>
+
+        {/* Action Controls */}
+        <div className="card-actions">
+          <button
+            type="button"
+            className="btn-action btn-skip"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={handleSkipAndNext}
+          >
+            <X size={22} /> Pass
+          </button>
+
+          <button
+            type="button"
+            className="btn-action btn-save"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={handleSaveAndNext}
+            disabled={saving}
+          >
+            {saving ? (
+              <span className="spinner-inline"></span>
+            ) : (
+              <>
+                <Bookmark size={22} /> Bookmark
+              </>
+            )}
+          </button>
         </div>
       </div>
     </div>
