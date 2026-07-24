@@ -4,6 +4,7 @@ import { fetchMysteryItem } from './api';
 import Auth from './components/Auth';
 import BlindCard from './components/BlindCard';
 import Watchlist from './components/Watchlist';
+import Preferences from './components/Preferences';
 import './App.css';
 
 export default function App() {
@@ -121,6 +122,12 @@ export default function App() {
             Watchlist
           </button>
           <button 
+            className={activeTab === 'preferences' ? 'active' : ''} 
+            onClick={() => handleTabSelect('preferences')}
+          >
+            Preferences
+          </button>
+          <button 
             className="btn-logout" 
             onClick={() => {
               setMenuOpen(false);
@@ -150,6 +157,10 @@ export default function App() {
 
         {activeTab === 'watchlist' && (
           <Watchlist userId={session.user.id} />
+        )}
+
+        {activeTab === 'preferences' && (
+          <Preferences userId={session.user.id} />
         )}
       </main>
     </div>
