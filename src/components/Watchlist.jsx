@@ -64,19 +64,95 @@ export default function Watchlist({ userId }) {
 
   return (
     <div style={styles.container}>
+      {/* Embedded CSS for responsive media queries */}
+      <style>{`
+        .watchlist-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 14px;
+        }
+
+        .watchlist-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+          margin-bottom: 24px;
+          border-bottom: 1px solid rgba(255,255,255,0.1);
+          padding-bottom: 16px;
+        }
+
+        .watchlist-toggle-container {
+          display: flex;
+          background-color: #18181b;
+          padding: 4px;
+          border-radius: 12px;
+          border: 1px solid rgba(255,255,255,0.1);
+          overflow-x: auto;
+          max-width: 100%;
+        }
+
+        /* Mobile specific adjustments (phones under 480px) */
+        @media (max-width: 480px) {
+          .watchlist-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+          }
+
+          .watchlist-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+          }
+
+          .watchlist-toggle-container {
+            width: 100%;
+            justify-content: space-between;
+          }
+
+          .watchlist-toggle-btn {
+            padding: 6px 10px !important;
+            font-size: 12px !important;
+            flex: 1;
+            justify-content: center;
+          }
+
+          .watchlist-title {
+            font-size: 22px !important;
+          }
+
+          .watchlist-subtitle {
+            font-size: 12px !important;
+          }
+        }
+
+        /* Extra small phones (<= 360px) */
+        @media (max-width: 360px) {
+          .watchlist-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+          }
+        }
+      `}</style>
+
       {/* Header & Toggle Controls */}
-      <div style={styles.header}>
+      <div className="watchlist-header">
         <div>
-          <h2 style={styles.title}>My Collection 📌</h2>
-          <p style={styles.subtitle}>
+          <h2 style={styles.title} className="watchlist-title">
+            My Collection 📌
+          </h2>
+          <p style={styles.subtitle} className="watchlist-subtitle">
             Your saved movies and bookmarked music tracks
           </p>
         </div>
 
         {/* Toggle Switch */}
-        <div style={styles.toggleContainer}>
+        <div className="watchlist-toggle-container">
           <button
             type="button"
+            className="watchlist-toggle-btn"
             style={{
               ...styles.toggleBtn,
               ...(activeTab === 'all' ? styles.toggleBtnActive : {}),
@@ -89,6 +165,7 @@ export default function Watchlist({ userId }) {
 
           <button
             type="button"
+            className="watchlist-toggle-btn"
             style={{
               ...styles.toggleBtn,
               ...(activeTab === 'movie' ? styles.toggleBtnActive : {}),
@@ -101,6 +178,7 @@ export default function Watchlist({ userId }) {
 
           <button
             type="button"
+            className="watchlist-toggle-btn"
             style={{
               ...styles.toggleBtn,
               ...(activeTab === 'music' ? styles.toggleBtnActive : {}),
@@ -130,7 +208,7 @@ export default function Watchlist({ userId }) {
           </span>
         </div>
       ) : (
-        <div style={styles.grid}>
+        <div className="watchlist-grid">
           {filteredBookmarks.map((bm) => {
             const isMusic = bm.media_type === 'music' || !!bm.artist;
 
@@ -140,14 +218,14 @@ export default function Watchlist({ userId }) {
                   <img
                     src={
                       bm.poster_url ||
-                      'https://via.placeholder.com/300x450?text=No+Cover'
+                      'https://via.placeholder.com/300x200?text=No+Cover'
                     }
                     alt={bm.title}
                     style={styles.poster}
                     onError={(e) => {
                       e.target.onerror = null;
                       e.target.src =
-                        'https://via.placeholder.com/300x450?text=No+Cover';
+                        'https://via.placeholder.com/300x200?text=No+Cover';
                     }}
                   />
                 </div>
@@ -162,7 +240,7 @@ export default function Watchlist({ userId }) {
                   ) : (
                     bm.rating && (
                       <div style={styles.rating}>
-                        <Star size={14} fill="#f59e0b" color="#f59e0b" />
+                        <Star size={12} fill="#f59e0b" color="#f59e0b" />
                         <span style={styles.ratingValue}>
                           {parseFloat(bm.rating).toFixed(1)}
                         </span>
@@ -175,7 +253,7 @@ export default function Watchlist({ userId }) {
                     onClick={() => handleDelete(bm.id)}
                     style={styles.btnDelete}
                   >
-                    <Trash2 size={15} /> Remove
+                    <Trash2 size={13} /> Remove
                   </button>
                 </div>
               </div>
@@ -192,50 +270,34 @@ const styles = {
   container: {
     maxWidth: '1100px',
     margin: '0 auto',
-    padding: '24px 16px',
+    padding: '16px 12px',
     color: '#ffffff',
   },
-  header: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: '16px',
-    marginBottom: '28px',
-    borderBottom: '1px solid rgba(255,255,255,0.1)',
-    paddingBottom: '16px',
-  },
   title: {
-    fontSize: '28px',
+    fontSize: '26px',
     fontWeight: '800',
     margin: 0,
     letterSpacing: '-0.5px',
   },
   subtitle: {
     margin: '4px 0 0 0',
-    fontSize: '14px',
+    fontSize: '13px',
     color: '#a1a1aa',
-  },
-  toggleContainer: {
-    display: 'inline-flex',
-    backgroundColor: '#18181b',
-    padding: '4px',
-    borderRadius: '12px',
-    border: '1px solid rgba(255,255,255,0.1)',
   },
   toggleBtn: {
     display: 'flex',
     alignItems: 'center',
-    gap: '6px',
-    padding: '8px 16px',
+    gap: '5px',
+    padding: '7px 14px',
     border: 'none',
     backgroundColor: 'transparent',
     color: '#a1a1aa',
-    fontSize: '14px',
+    fontSize: '13px',
     fontWeight: '600',
     borderRadius: '8px',
     cursor: 'pointer',
     transition: 'all 0.2s ease',
+    whiteSpace: 'nowrap',
   },
   toggleBtnActive: {
     backgroundColor: '#27272a',
@@ -243,9 +305,9 @@ const styles = {
     boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
   },
   badge: {
-    fontSize: '11px',
+    fontSize: '10px',
     backgroundColor: 'rgba(255,255,255,0.15)',
-    padding: '2px 6px',
+    padding: '1px 5px',
     borderRadius: '10px',
   },
   loading: {
@@ -255,32 +317,26 @@ const styles = {
   },
   emptyState: {
     textAlign: 'center',
-    padding: '60px 20px',
+    padding: '40px 16px',
     backgroundColor: '#121214',
     borderRadius: '16px',
     border: '1px dashed rgba(255,255,255,0.1)',
   },
   emptySubtext: {
-    fontSize: '13px',
+    fontSize: '12px',
     color: '#71717a',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-    gap: '20px',
   },
   card: {
     backgroundColor: '#18181b',
-    borderRadius: '12px',
+    borderRadius: '10px',
     overflow: 'hidden',
     border: '1px solid rgba(255,255,255,0.08)',
     display: 'flex',
     flexDirection: 'column',
-    transition: 'transform 0.2s ease',
   },
   posterWrapper: {
     position: 'relative',
-    aspectRatio: '2/3',
+    aspectRatio: '16/10', // Changed from 2/3 to 16/10 to significantly reduce vertical card height
     backgroundColor: '#09090b',
   },
   poster: {
@@ -289,22 +345,22 @@ const styles = {
     objectFit: 'cover',
   },
   cardDetails: {
-    padding: '12px',
+    padding: '8px 10px 10px 10px',
     display: 'flex',
     flexDirection: 'column',
     flexGrow: 1,
   },
   itemTitle: {
-    margin: '0 0 4px 0',
-    fontSize: '15px',
+    margin: '0 0 2px 0',
+    fontSize: '13px',
     fontWeight: '700',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
   artistName: {
-    margin: '0 0 12px 0',
-    fontSize: '13px',
+    margin: '0 0 6px 0',
+    fontSize: '11px',
     color: '#a1a1aa',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -313,11 +369,11 @@ const styles = {
   rating: {
     display: 'flex',
     alignItems: 'center',
-    gap: '4px',
-    marginBottom: '12px',
+    gap: '3px',
+    marginBottom: '6px',
   },
   ratingValue: {
-    fontSize: '13px',
+    fontSize: '11px',
     fontWeight: '600',
     color: '#f59e0b',
   },
@@ -326,14 +382,14 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '6px',
-    padding: '8px',
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    color: '#ef4444',
+    gap: '4px',
+    padding: '6px',
+    backgroundColor: 'rgba(239, 68, 68, 0.12)',
+    color: '#fca5a5',
     border: 'none',
     borderRadius: '6px',
     cursor: 'pointer',
-    fontSize: '13px',
+    fontSize: '11px',
     fontWeight: '600',
   },
 };
