@@ -23,7 +23,7 @@ export default function Auth() {
           password,
         });
         if (error) throw error;
-        setSuccessMsg('Account created! Check your email to verify your registration.');
+        setSuccessMsg('Account created!');
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email,

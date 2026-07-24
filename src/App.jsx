@@ -10,6 +10,9 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [activeTab, setActiveTab] = useState('discover');
   
+  // State for mobile hamburger menu toggle
+  const [menuOpen, setMenuOpen] = useState(false);
+
   // State for tracking media type ('movie' or 'music')
   const [mediaType, setMediaType] = useState('movie');
   const [currentItem, setCurrentItem] = useState(null);
@@ -61,6 +64,12 @@ export default function App() {
     }
   }, [session]);
 
+  // Tab navigation helper to close menu on select
+  const handleTabSelect = (tab) => {
+    setActiveTab(tab);
+    setMenuOpen(false);
+  };
+
   // Loading screen while checking auth status
   if (authChecking) {
     return (
@@ -85,20 +94,39 @@ export default function App() {
       {/* Top Navbar */}
       <header className="navbar">
         <h1 className="logo">🎬 Replay</h1>
-        <nav className="nav-links">
+
+        {/* Hamburger Toggle Button */}
+        <button 
+          className={`hamburger ${menuOpen ? 'open' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle Navigation"
+        >
+          <span className="bar"></span>
+          <span className="bar"></span>
+          <span className="bar"></span>
+        </button>
+
+        {/* Nav Links Container */}
+        <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <button 
             className={activeTab === 'discover' ? 'active' : ''} 
-            onClick={() => setActiveTab('discover')}
+            onClick={() => handleTabSelect('discover')}
           >
             Discover
           </button>
           <button 
             className={activeTab === 'watchlist' ? 'active' : ''} 
-            onClick={() => setActiveTab('watchlist')}
+            onClick={() => handleTabSelect('watchlist')}
           >
             Watchlist
           </button>
-          <button className="btn-logout" onClick={() => supabase.auth.signOut()}>
+          <button 
+            className="btn-logout" 
+            onClick={() => {
+              setMenuOpen(false);
+              supabase.auth.signOut();
+            }}
+          >
             Log Out
           </button>
         </nav>
